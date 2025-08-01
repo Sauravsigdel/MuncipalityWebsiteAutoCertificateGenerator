@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ne">
+  <head>
+    <title>React Basics</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      iframe {
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function NavBar() {
+        return (
+          <header>
+            <div className="header-left">
+              <span className="header-title">
+                <img src="nepaliflag.gif" alt="" />
+              </span>
+            </div>
+            <div className="head-right">
+              <nav className="header-links">
+                <a href="home.html">Home</a>
+                <a href="Notice.html">Notice</a>
+                <a href="Contactus.html">Contact us</a>
+                <a href="form.html">Forms</a>
+              </nav>
+            </div>
+            <div className="header-actions">
+              <button className="lang-btn">
+                <span>English</span>
+              </button>
+            </div>
+          </header>
+        );
+      }
+
+      function Contactus() {
+        const [showMap, setShowMap] = React.useState(false);
+
+        return (
+          <>
+            <h2 className="section-title">Contact Us</h2>
+            <div className="contact-us">
+              <p className="contact-info">
+                📍 Hello Municipality, Nepalgunj, Nepal
+              </p>
+              <p className="contact-info">
+                📞 +977-1-4227231 ✉️ info@hellomun.gov.np
+              </p>
+              <div className="contact-btn-row">
+                <button
+                  className="contact-btn"
+                  onClick={() => setShowMap(!showMap)}
+                >
+                  <span>{showMap ? "❌ Hide Map" : "📍 View on Maps"}</span>
+                </button>
+              </div>
+
+              {showMap && (
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4199.309778759674!2d81.61587197613309!3d28.060560475981976!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3998674421a35a17%3A0x61a7c54bc9790ba2!2sNepalgunj%20Sub%20Metropolitan%20City%2C%20Office%20of%20the%20Municipal%20Executive!5e1!3m2!1sen!2snp!4v1753886088641!5m2!1sen!2snp"
+                  width="100%"
+                  height="450"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
+              )}
+            </div>
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      const root = ReactDOM.createRoot(container);
+      root.render(
+        <>
+          <NavBar />
+          <Contactus />
+        </>
+      );
+    </script>
+  </body>
+</html>

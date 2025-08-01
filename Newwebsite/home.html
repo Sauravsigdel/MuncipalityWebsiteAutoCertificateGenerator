@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ne">
+  <head>
+    <title>React Basics</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function NavBar() {
+        return (
+          <>
+            <header>
+              <div className="header-left">
+                <span className="header-title">
+                  <img src="nepaliflag.gif" alt="" />
+                </span>
+              </div>
+              <div className="head-right">
+                <nav className="header-links">
+                  <a href="home.html">Home</a>
+                  <a href="Notice.html">Notice</a>
+                  <a href="Contactus.html">Contact us</a>
+                  <a href="form.html">Forms</a>
+                </nav>
+              </div>
+              <div className="header-actions">
+                <button className="lang-btn">
+                  <span>English</span>
+                </button>
+              </div>
+            </header>
+          </>
+        );
+      }
+
+      function BodySection() {
+        return (
+          <div className="main-content">
+            <div className="hero">
+              <h1>Welcome to Hello Municipality</h1>
+              <h2>
+                <u>Get Started</u>
+              </h2>
+              <div className="hero-btns">
+                <button className="apply">
+                  <span>Register Now </span>
+                </button>
+                <button className="track">
+                  <span>View more</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      function ServicesSection() {
+        return (
+          <>
+            <h2 className="section-title">Our Services</h2>
+            <div className="services">
+              <div className="service-card">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24px"
+                  height="24px"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path d="M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z"></path>
+                </svg>
+                <>
+                  <a href="form.html">Birth Certificate Registration</a>
+                </>
+              </div>
+              <div className="service-card">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24px"
+                  height="24px"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path d="M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z"></path>
+                </svg>
+                <>
+                  <a href="form.html">Death Certificate Registration</a>
+                </>
+              </div>
+              <div className="service-card">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24px"
+                  height="24px"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path d="M200,112a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h40A8,8,0,0,1,200,112Zm-8,24H152a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm40-80V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Zm-80.26-34a8,8,0,1,1-15.5,4c-2.63-10.26-13.06-18-24.25-18s-21.61,7.74-24.25,18a8,8,0,1,1-15.5-4,39.84,39.84,0,0,1,17.19-23.34,32,32,0,1,1,45.12,0A39.76,39.76,0,0,1,135.75,166ZM96,136a16,16,0,1,0-16-16A16,16,0,0,0,96,136Z"></path>
+                </svg>
+                <>
+                  <a href="form.html">Marriage Registration</a>
+                </>
+              </div>
+            </div>
+
+            <h2 className="section-title">How to Apply</h2>
+
+            <div className="steps">
+              <div className="step-icon-col">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24px"
+                  height="24px"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"></path>
+                </svg>
+                <div className="step-line"></div>
+
+                <div className="step-desc">
+                  <p>Step 1: Apply Online</p>
+                </div>
+              </div>
+              <div className="step-icon-col">
+                <div className="step-line"></div>
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24px"
+                  height="24px"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"></path>
+                </svg>
+
+                <div className="step-desc">
+                  <p>Step 2: Submit Documents</p>
+                </div>
+              </div>
+              <div className="step-icon-col">
+                <div className="step-line"></div>
+
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24px"
+                  height="24px"
+                  fill="currentColor"
+                  viewBox="0 0 256 256"
+                >
+                  <path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"></path>
+                </svg>
+
+                <div className="step-desc">
+                  <p>Step 3: Receive Noticications</p>
+                </div>
+              </div>
+            </div>
+          </>
+        );
+      }
+
+      function NoticeSection() {
+        return (
+          <>
+            <h2 className="section-title">Latest Announcements</h2>
+            <div className="announcements">
+              <div className="announcement-card">
+                <div>
+                  <p className="announcement-title">
+                    Important Notice: Office Closure
+                  </p>
+                  <p className="announcement-desc">
+                    The Hello Municipality office will be closed on July 15th
+                    for a public holiday. Normal services will resume on July
+                    16th.
+                  </p>
+                </div>
+              </div>
+              <div className="announcement-row">
+                <p>📢 23rd July: System Maintenance from 10PM–12AM</p>
+              </div>
+              <div className="announcement-row">
+                <p>📢 Public Holiday on 27th July – Eid al-Adha</p>
+              </div>
+            </div>
+            <h2 className="section-title">Contact Us</h2>
+            <div className="contact-us">
+              <p className="contact-info">
+                📍 Hello Municipality, Nepalgunj, Nepal
+              </p>
+              <p className="contact-info">
+                📞 +977-1-4227231 ✉️ info@hellomun.gov.np
+              </p>
+              <div className="contact-btn-row">
+                <button className="contact-btn">
+                  <span>📍 View on Maps</span>
+                </button>
+              </div>
+            </div>
+          </>
+        );
+      }
+
+      function Footer() {
+        return (
+          <>
+            <header className="Footer">
+              <div className="head-right">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+              </div>
+
+              <p className="footer-copyright">
+                © 2025 Kathmandu Municipality. All rights reserved.
+              </p>
+            </header>
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      const root = ReactDOM.createRoot(container);
+      root.render(
+        <>
+          <NavBar />
+          <BodySection />
+          <ServicesSection />
+          <NoticeSection />
+          <Footer />
+        </>
+      );
+    </script>
+  </body>
+</html>

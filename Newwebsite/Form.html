@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ne">
+  <head>
+    <title>React Basics</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="formstyle.css" />
+    <style>
+      .forms {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px 70px;
+        margin: 0px 40px 180px;
+      }
+      .forms fieldset {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 20px 90px;
+        background-color: #f9f9f9;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .forms caption {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+      .forms input[type="text"],
+      .forms input[type="number"] {
+        width: 100%;
+        padding: 15px 13px;
+        margin: 8px 0 16px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      .forms input[type="submit"] {
+        background-color: crimson;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .forms input[type="submit"]:hover {
+        background-color: rgb(235, 43, 82);
+      }
+      .forms form {
+        display: flex;
+        flex-direction: column;
+        align-items: baseline;
+        justify-content: center;
+      }
+      input[type="date"] {
+        margin: 8px 0 16px 0;
+        padding: 10px;
+        border: 2px solid rgb(235, 43, 82);
+        border-radius: 5px;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 16px;
+        background-color: white;
+        color: #333;
+      }
+      select {
+        margin: 8px 0 16px 0;
+        padding: 10px;
+        border: 2px solid rgb(235, 43, 82);
+        border-radius: 5px;
+        background-color: white;
+        color: #333;
+        font-size: 16px;
+        font-family: "Segoe UI", sans-serif;
+      }
+      #certificate {
+        border: none;
+        width: 210mm; /* A4 width */
+        padding: 20mm;
+        /* box-sizing: border-box; */
+        overflow: hidden;
+        background: white; /* Optional: avoid transparency issues */
+      }
+
+      @media print {
+        #certificate {
+          width: 100% !important;
+          border: none;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+
+    <script type="text/babel">
+      function NavBar() {
+        return (
+          <>
+            <header>
+              <div className="header-left">
+                <span className="header-title">
+                  <img src="nepaliflag.gif" alt="" />
+                </span>
+              </div>
+              <div className="head-right">
+                <nav className="header-links">
+                  <a href="home.html">Home</a>
+                  <a href="Notice.html">Notice</a>
+                  <a href="Contactus.html">Contact us</a>
+                  <a href="form.html">Forms</a>
+                </nav>
+              </div>
+              <div className="header-actions">
+                <button className="lang-btn">
+                  <span>English</span>
+                </button>
+              </div>
+            </header>
+          </>
+        );
+      }
+      const App = () => {
+        const [type, setType] = React.useState("birth");
+        const [formData, setFormData] = React.useState({
+          childname: "",
+          fathername: "",
+          mothername: "",
+          grandparent: "",
+          ward: "",
+          address: "",
+          dobbs: "",
+          dobad: "",
+          deceasedname: "",
+          dodbs: "",
+          dodad: "",
+          husband: "",
+          wife: "",
+          marriedsbs: "",
+          marriedsad: "",
+        });
+
+        const handleChange = (e) => {
+          setFormData({ ...formData, [e.target.name]: e.target.value });
+        };
+
+        const handleDownload = () => {
+          const cert = document.getElementById("certificate");
+          cert.style.display = "block"; // Show the certificate
+
+          setTimeout(() => {
+            html2pdf()
+              .set({
+                margin: 0,
+                filename: `${type}-certificate.pdf`,
+                image: { type: "jpeg", quality: 0.98 },
+                html2canvas: {
+                  scale: 2,
+                  scrollY: 0,
+                  scrollX: 0,
+                  windowWidth: cert.scrollWidth, // ensures full width is captured
+                },
+                jsPDF: {
+                  unit: "mm",
+                  format: "a4",
+                  orientation: "portrait",
+                },
+              })
+              .from(cert)
+              .save()
+              .then(() => {
+                cert.style.display = "none"; // Hide again
+
+                // ✅ Reset form fields
+                setFormData({
+                  childname: "",
+                  fathername: "",
+                  mothername: "",
+                  grandparent: "",
+                  ward: "",
+                  address: "",
+                  dobbs: "",
+                  dobad: "",
+                  deceasedname: "",
+                  dodbs: "",
+                  dodad: "",
+                  husband: "",
+                  wife: "",
+                  marriedsbs: "",
+                  marriedsad: "",
+                });
+              });
+          }, 100); // Delay ensures full rendering
+        };
+
+        const CertificateContent = () => {
+          const d = formData;
+
+          if (type === "birth") {
+            return (
+              <div>
+                <img
+                  src="./flagg.svg"
+                  alt="Nepal Emblem"
+                  style={{ width: "60px", marginBottom: "15px" }}
+                />
+                <h3 style={{ fontWeight: "bold" }}>Government of Nepal</h3>
+                <p>Ministry of Federal Affairs and Local Development</p>
+                <p>
+                  Office of Local Registrar, Rajapur Municipality, Bardiya
+                  District
+                </p>
+                <h2 style={{ fontWeight: "bold" }}>
+                  Birth Registration Certificate
+                </h2>
+                <p>
+                  This is to certify, as per the birth register maintained at
+                  this office, that Mr./Miss <strong>{d.childname}</strong>,
+                  son/daughter of Mr. <strong>{d.fathername}</strong> and Mrs.{" "}
+                  <strong>{d.mothername}</strong>, grandchild of Mr./Mrs.{" "}
+                  <strong>{d.grandparent}</strong>, a resident of Ward No.{" "}
+                  <strong>{d.ward}</strong>, <strong>{d.address}</strong>, was
+                  born on <strong>{d.dobbs}</strong> BS (
+                  <strong>{d.dobad}</strong> AD) at home.
+                </p>
+              </div>
+            );
+          } else if (type === "death") {
+            return (
+              <div>
+                <img
+                  src="./flagg.svg"
+                  alt="Nepal Emblem"
+                  style={{ width: "60px" }}
+                />
+                <h3>Government of Nepal</h3>
+                <p>Ministry of Federal Affairs and Local Development</p>
+                <p>
+                  Office of Local Registrar, Rajapur Municipality, Bardiya
+                  District
+                </p>
+                <h2>Death Registration Certificate</h2>
+                <p>
+                  This is to certify that <strong>{d.deceasedname}</strong>,
+                  resident of Ward No. <strong>{d.ward}</strong>,{" "}
+                  <strong>{d.address}</strong> died on{" "}
+                  <strong>{d.dodbs}</strong> BS (<strong>{d.dodad}</strong> AD).
+                </p>
+              </div>
+            );
+          } else if (type === "marriage") {
+            return (
+              <div>
+                <img
+                  src="./flagg.svg"
+                  alt="Nepal Emblem"
+                  style={{ width: "60px" }}
+                />
+                <h3>Government of Nepal</h3>
+                <p>Ministry of Federal Affairs and Local Development</p>
+                <p>
+                  Office of Local Registrar, Rajapur Municipality, Bardiya
+                  District
+                </p>
+                <h2>Marriage Registration Certificate</h2>
+                <p>
+                  This is to certify that <strong>{d.husband}</strong> and{" "}
+                  <strong>{d.wife}</strong> of <strong>{d.address}</strong> were
+                  legally married on <strong>{d.marriedsbs}</strong> BS (
+                  <strong>{d.marriedsad}</strong> AD).
+                </p>
+              </div>
+            );
+          }
+
+          return null;
+        };
+
+        const renderFormFields = () => {
+          switch (type) {
+            case "birth":
+              return (
+                <>
+                  <fieldset>
+                    <label>
+                      Child's Name:
+                      <input
+                        type="text"
+                        name="childname"
+                        value={formData.childname}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Father's Name:
+                      <input
+                        type="text"
+                        name="fathername"
+                        value={formData.fathername}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Mother's Name:
+                      <input
+                        type="text"
+                        name="mothername"
+                        value={formData.mothername}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Grandparent:
+                      <input
+                        type="text"
+                        name="grandparent"
+                        value={formData.grandparent}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Ward No:
+                      <input
+                        type="text"
+                        name="ward"
+                        value={formData.ward}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Local Address:
+                      <input
+                        type="text"
+                        name="address"
+                        value={formData.address}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      DOB (BS):
+                      <input
+                        type="text"
+                        name="dobbs"
+                        value={formData.dobbs}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      DOB (AD):
+                      <input
+                        type="date"
+                        name="dobad"
+                        value={formData.dobad}
+                        onChange={handleChange}
+                      />
+                    </label>
+                  </fieldset>
+                </>
+              );
+            case "death":
+              return (
+                <>
+                  <fieldset>
+                    <label>
+                      Deceased's Name:
+                      <input
+                        type="text"
+                        name="deceasedname"
+                        value={formData.deceasedname}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Date of Death (BS):
+                      <input
+                        type="text"
+                        name="dodbs"
+                        value={formData.dodbs}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Date of Death (AD):
+                      <input
+                        type="date"
+                        name="dodad"
+                        value={formData.dodad}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <br />
+                    <label>
+                      Address:
+                      <input
+                        type="text"
+                        name="address"
+                        value={formData.address}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Ward:
+                      <input
+                        type="text"
+                        name="ward"
+                        value={formData.ward}
+                        onChange={handleChange}
+                      />
+                    </label>
+                  </fieldset>
+                </>
+              );
+            case "marriage":
+              return (
+                <>
+                  <fieldset>
+                    <label>
+                      Husband's Name:
+                      <input
+                        type="text"
+                        name="husband"
+                        value={formData.husband}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Wife's Name:
+                      <input
+                        type="text"
+                        name="wife"
+                        value={formData.wife}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Marriage Date (BS):
+                      <input
+                        type="text"
+                        name="marriedsbs"
+                        value={formData.marriedsbs}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <label>
+                      Marriage Date (AD):
+                      <input
+                        type="date"
+                        name="marriedsad"
+                        value={formData.marriedsad}
+                        onChange={handleChange}
+                      />
+                    </label>
+                    <br />
+                    <label>
+                      Address:
+                      <input
+                        type="text"
+                        name="address"
+                        value={formData.address}
+                        onChange={handleChange}
+                      />
+                    </label>
+                  </fieldset>
+                </>
+              );
+            default:
+              return null;
+          }
+        };
+
+        return (
+          <>
+            <div style={{ textAlign: "center" }}>
+              <h2>Registration Form</h2>
+              <select value={type} onChange={(e) => setType(e.target.value)}>
+                <option value="birth">Birth Certificate</option>
+                <option value="death">Death Certificate</option>
+                <option value="marriage">Marriage Certificate</option>
+              </select>
+            </div>
+            <div className="forms">
+              <form>{renderFormFields()}</form> {/* ✅ FIXED */}
+              <button onClick={handleDownload} style={{ marginTop: "20px" }}>
+                Download Certificate
+              </button>
+            </div>
+            <div
+              id="certificate"
+              style={{
+                display: "none",
+                padding: "20mm",
+                border: "2px solid black",
+                margin: "0 auto",
+                width: "170mm",
+                fontFamily: "Georgia, serif",
+                textAlign: "center",
+              }}
+            >
+              <CertificateContent />
+            </div>
+          </>
+        );
+      };
+
+      function Footer() {
+        return (
+          <>
+            <header className="Footer">
+              <div className="head-right">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+              </div>
+
+              <p className="footer-copyright">
+                © 2025 Kathmandu Municipality. All rights reserved.
+              </p>
+            </header>
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      const root = ReactDOM.createRoot(container);
+      root.render(
+        <>
+          <NavBar />
+          <App />
+          <Footer />
+        </>
+      );
+    </script>
+  </body>
+</html>

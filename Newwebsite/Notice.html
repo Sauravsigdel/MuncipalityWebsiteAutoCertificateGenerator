@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ne">
+  <head>
+    <title>React Basics</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+      function NavBar() {
+        return (
+          <>
+            <header>
+              <div className="header-left">
+                <span className="header-title">
+                  <img src="nepaliflag.gif" alt="" />
+                </span>
+              </div>
+              <div className="head-right">
+                <nav className="header-links">
+                  <a href="home.html">Home</a>
+                  <a href="Notice.html">Notice</a>
+                  <a href="Contactus.html">Contact us</a>
+                  <a href="form.html">Forms</a>
+                </nav>
+              </div>
+              <div className="header-actions">
+                <button className="lang-btn">
+                  <span>English</span>
+                </button>
+              </div>
+            </header>
+          </>
+        );
+      }
+
+      function NoticeSection() {
+        return (
+          <>
+            <h2 className="section-title">Latest Announcements</h2>
+            <div className="announcements">
+              <div className="announcement-card">
+                <div>
+                  <p className="announcement-title">
+                    Important Notice: Office Closure
+                  </p>
+                  <p className="announcement-desc">
+                    The Hello Municipality office will be closed on July 15th
+                    for a public holiday. Normal services will resume on July
+                    16th.
+                  </p>
+                </div>
+              </div>
+              <div className="announcement-row">
+                <p>📢 23rd July: System Maintenance from 10PM–12AM</p>
+              </div>
+              <div className="announcement-row">
+                <p>📢 Public Holiday on 27th July – Eid al-Adha</p>
+              </div>
+            </div>
+          </>
+        );
+      }
+
+      function Footer() {
+        return (
+          <>
+            <header className="Footer">
+              <div className="head-right">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+              </div>
+
+              <p className="footer-copyright">
+                © 2025 Kathmandu Municipality. All rights reserved.
+              </p>
+            </header>
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      const root = ReactDOM.createRoot(container);
+      root.render(
+        <>
+          <NavBar />
+
+          <NoticeSection />
+        </>
+      );
+    </script>
+  </body>
+</html>
